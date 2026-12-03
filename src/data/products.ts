@@ -184,6 +184,42 @@ export const products: Product[] = [
     ],
     category: 'Luxury',
     inStock: true
+  },
+  {
+    id: 'the-festive-elegance',
+    name: 'The Festive Elegance Balloon Gift',
+    description: 'A clear bubble balloon filled with gold and silver balloons and printed "Happy New Year", floating above a black gift box of red roses and Ferrero Rocher. A stylish way to ring in the New Year.',
+    price: 55.00,
+    image: '/images/the-festive-elegance-55.jpg',
+    images: [
+      '/images/the-festive-elegance-55.jpg'
+    ],
+    category: 'Festive',
+    inStock: true
+  },
+  {
+    id: 'the-christmas-magic',
+    name: 'The Christmas Magic Balloon Gift',
+    description: 'A clear bubble balloon filled with gold and silver balloons and printed "Merry Xmas", floating above a black gift box of red roses and Ferrero Rocher. A festive treat to brighten someone\'s Christmas.',
+    price: 55.00,
+    image: '/images/the-christmas-magic-55.jpg',
+    images: [
+      '/images/the-christmas-magic-55.jpg'
+    ],
+    category: 'Festive',
+    inStock: true
+  },
+  {
+    id: 'a-luxury-christmas',
+    name: 'A Luxury Christmas',
+    description: 'A personalised "Merry Christmas" bubble balloon filled with gold and silver balloons, above a white gift box of golden roses tied with black ribbon. An elegant, personal Christmas gift.',
+    price: 55.00,
+    image: '/images/a-luxury-christmas-55.jpg',
+    images: [
+      '/images/a-luxury-christmas-55.jpg'
+    ],
+    category: 'Festive',
+    inStock: true
   }
 ]
 
@@ -191,6 +227,7 @@ export const categories = [
   'All',
   'Romance',
   'Luxury',
+  'Festive',
   'Kids',
   'Adult',
   'Modern'

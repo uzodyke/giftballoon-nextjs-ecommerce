@@ -21,6 +21,8 @@ export default function ShopPage() {
     'Valentine\'s Day',
     'Mother\'s Day',
     'Father\'s Day',
+    'Christmas',
+    'New Year',
     'Graduation',
     'New Baby',
     'Get Well Soon',
