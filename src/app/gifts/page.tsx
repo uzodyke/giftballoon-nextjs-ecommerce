@@ -17,6 +17,12 @@ const deliveryFee = calculateDeliveryFee(0)
 const inStock = products.filter(p => p.inStock)
 const fromPrice = Math.min(...inStock.map(p => p.price))
 
+// Landing-page-only photo swaps, where a better-proportioned shot exists than the shop's main image.
+const landingImages: Record<string, string> = {
+  'scarlet-elegance': '/images/scarlet-elegance-2-55.jpg',
+}
+const imageFor = (p: Product) => landingImages[p.id] ?? p.image
+
 const byIds = (ids: string[]) =>
   ids.map(id => inStock.find(p => p.id === id)).filter((p): p is Product => Boolean(p))
 
@@ -43,7 +49,7 @@ function GiftCard({ product, tag }: { product: Product; tag?: string }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
     >
       <div className="relative aspect-[3/4] overflow-hidden bg-white">
-        <img src={product.image} alt={product.name} className="h-full w-full object-contain transition group-hover:scale-105" />
+        <img src={imageFor(product)} alt={product.name} className="h-full w-full object-contain transition group-hover:scale-105" />
         {tag && (
           <span className="absolute left-3 top-3 rounded-full bg-pink-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
             {tag}
@@ -88,7 +94,7 @@ export default function GiftsLandingPage() {
         </div>
         <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-3 sm:gap-6">
           {byIds(['the-christmas-magic', 'scarlet-elegance', 'the-festive-elegance']).map(p => (
-            <img key={p.id} src={p.image} alt={p.name} className="aspect-[3/4] w-full rounded-2xl bg-white object-contain shadow-lg" />
+            <img key={p.id} src={imageFor(p)} alt={p.name} className="aspect-[3/4] w-full rounded-2xl bg-white object-contain shadow-lg" />
           ))}
         </div>
       </section>
