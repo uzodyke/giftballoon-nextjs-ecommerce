@@ -42,8 +42,8 @@ function GiftCard({ product, tag }: { product: Product; tag?: string }) {
       href={`/product/${product.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
     >
-      <div className="relative aspect-square overflow-hidden">
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover transition group-hover:scale-105" />
+      <div className="relative aspect-[3/4] overflow-hidden bg-white">
+        <img src={product.image} alt={product.name} className="h-full w-full object-contain transition group-hover:scale-105" />
         {tag && (
           <span className="absolute left-3 top-3 rounded-full bg-pink-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
             {tag}
@@ -88,7 +88,7 @@ export default function GiftsLandingPage() {
         </div>
         <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-3 sm:gap-6">
           {byIds(['the-christmas-magic', 'scarlet-elegance', 'the-festive-elegance']).map(p => (
-            <img key={p.id} src={p.image} alt={p.name} className="aspect-square w-full rounded-2xl object-cover shadow-lg" />
+            <img key={p.id} src={p.image} alt={p.name} className="aspect-[3/4] w-full rounded-2xl bg-white object-contain shadow-lg" />
           ))}
         </div>
       </section>
