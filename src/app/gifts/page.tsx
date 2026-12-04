@@ -86,8 +86,8 @@ export default function GiftsLandingPage() {
             From £{fromPrice.toFixed(2)} · UK delivery £{deliveryFee.toFixed(2)} · Protected by our arrive-perfect promise
           </p>
         </div>
-        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
-          {byIds(['a-luxury-christmas', 'the-christmas-magic', 'scarlet-elegance', 'the-festive-elegance']).map(p => (
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-3 sm:gap-6">
+          {byIds(['the-christmas-magic', 'scarlet-elegance', 'the-festive-elegance']).map(p => (
             <img key={p.id} src={p.image} alt={p.name} className="aspect-square w-full rounded-2xl object-cover shadow-lg" />
           ))}
         </div>
