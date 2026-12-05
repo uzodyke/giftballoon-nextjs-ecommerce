@@ -1,7 +1,7 @@
 // Meta (Facebook/Instagram) Pixel helpers.
 // The Pixel ID is public by design (it ships in the page source), so it lives here
 // rather than in a secret. NEXT_PUBLIC_META_PIXEL_ID can override it per environment.
-const rawPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '222426862399453'
+const rawPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1898921248201659'
 // Pixel IDs are numeric; anything else is ignored so it can't be injected into the inline script.
 export const META_PIXEL_ID = /^\d+$/.test(rawPixelId) ? rawPixelId : ''
 
