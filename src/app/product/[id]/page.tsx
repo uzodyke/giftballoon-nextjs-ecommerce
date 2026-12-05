@@ -1,11 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Star, Plus, ArrowLeft, Heart, Share2, ShoppingCart } from 'lucide-react'
 import { getProductById } from '@/data/products'
 import { useCart } from '@/context/CartContext'
+import { trackPixel } from '@/lib/metaPixel'
 
 export default function ProductDetailPage() {
   const params = useParams()
@@ -18,6 +19,17 @@ export default function ProductDetailPage() {
   const [customMessage, setCustomMessage] = useState('')
   const [selectedOccasion, setSelectedOccasion] = useState('')
   const [quantity, setQuantity] = useState(1)
+
+  useEffect(() => {
+    if (!product) return
+    trackPixel('ViewContent', {
+      content_ids: [product.id],
+      content_name: product.name,
+      content_type: 'product',
+      value: product.price,
+      currency: 'GBP',
+    })
+  }, [product])
 
   const occasions = [
     'Birthday',

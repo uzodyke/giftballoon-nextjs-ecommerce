@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Elements } from '@stripe/react-stripe-js'
 import { stripePromise, stripeConfig, calculateOrderTotal } from '@/lib/stripe'
@@ -8,6 +8,7 @@ import { useCart } from '@/context/CartContext'
 import CheckoutForm from '@/components/CheckoutForm'
 import { Loader2, ShoppingBag } from 'lucide-react'
 import Link from 'next/link'
+import { trackPixel } from '@/lib/metaPixel'
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -16,6 +17,8 @@ export default function CheckoutPage() {
   const [orderId, setOrderId] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  // InitiateCheckout should count once per visit, not on every cart re-render.
+  const checkoutTracked = useRef(false)
 
   // The server prices the order from the catalogue; show its figures once we
   // have them so the summary always matches what the card is charged.
@@ -79,6 +82,16 @@ export default function CheckoutPage() {
         setOrderId(data.orderId || 'unknown')
         if (typeof data.total === 'number') {
           setServerTotals({ subtotal: data.subtotal, deliveryFee: data.deliveryFee, total: data.total })
+        }
+        if (!checkoutTracked.current) {
+          checkoutTracked.current = true
+          trackPixel('InitiateCheckout', {
+            content_ids: cartItems.map(item => item.productId ?? item.id),
+            content_type: 'product',
+            num_items: cartItems.reduce((n, item) => n + item.quantity, 0),
+            value: typeof data.total === 'number' ? data.total : calculateOrderTotal(getTotalPrice()).total,
+            currency: 'GBP',
+          })
         }
       } catch (err) {
         console.error('Payment intent creation error:', err)

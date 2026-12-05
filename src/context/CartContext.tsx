@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useReducer, useEffect } from 'react'
 import { getUnitPrice, resolveProduct } from '@/lib/pricing'
+import { trackPixel } from '@/lib/metaPixel'
 
 export interface CartItem {
   id: string
@@ -127,6 +128,13 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const addItem = (item: CartItem) => {
     dispatch({ type: 'ADD_ITEM', payload: item })
+    trackPixel('AddToCart', {
+      content_ids: [item.productId ?? item.id],
+      content_name: item.name,
+      content_type: 'product',
+      value: item.price * item.quantity,
+      currency: 'GBP',
+    })
   }
 
   const removeItem = (id: string) => {

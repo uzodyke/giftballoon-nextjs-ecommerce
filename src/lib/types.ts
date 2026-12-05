@@ -10,6 +10,8 @@ export interface Address {
 
 export interface OrderItem {
   id: string
+  // Catalogue product id; `id` is the per-cart-line id (e.g. "scarlet-elegance-1733...").
+  productId?: string
   name: string
   price: number
   quantity: number

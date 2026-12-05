@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { CheckCircle, Package, Clock, Mail, Phone, Truck } from 'lucide-react'
 import type { Order } from '@/lib/types'
+import { trackPixel } from '@/lib/metaPixel'
 
 function OrderConfirmationContent() {
   const searchParams = useSearchParams()
@@ -14,6 +15,31 @@ function OrderConfirmationContent() {
   const [order, setOrder] = useState<Order | null>(null)
 
   const estimatedDelivery = '3-5 business days'
+
+  // Report the sale to Meta once the webhook-persisted order arrives, using the
+  // server's total. localStorage stops a page refresh from counting it twice, and
+  // eventID lets Meta de-duplicate if it's ever also sent server-side.
+  useEffect(() => {
+    if (!order) return
+    const key = `meta-purchase-${order.orderId}`
+    try {
+      if (localStorage.getItem(key)) return
+      localStorage.setItem(key, '1')
+    } catch {
+      // Storage unavailable (private mode); still report the purchase.
+    }
+    trackPixel(
+      'Purchase',
+      {
+        content_ids: order.items.map(item => item.productId ?? item.id),
+        content_type: 'product',
+        num_items: order.items.reduce((n, item) => n + item.quantity, 0),
+        value: order.total,
+        currency: (order.currency || 'gbp').toUpperCase(),
+      },
+      order.orderId
+    )
+  }, [order])
 
   useEffect(() => {
     if (!orderId || !clientSecret) return
